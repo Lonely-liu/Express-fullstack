@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0.36
+    environment:
+      - MYSQL_ROOT_PASSWORD=Hyman1994
+      - MYSQL_LOWER_CASE_TABLE_NAMES=0
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
