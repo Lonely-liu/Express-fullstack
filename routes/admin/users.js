@@ -3,6 +3,7 @@ const router = express.Router();
 const { Users } = require("../../models");
 const { Op } = require("sequelize");
 const { NotFoundError, ResultRes } = require("../../utils/response");
+const bcrypt = require("bcryptjs");
 
 /**
  * @description 查询用户列表
@@ -64,6 +65,7 @@ router.get("/:id", async function (req, res, next) {
 router.post("/", async function (req, res, next) {
   try {
     const body = filterBody(req);
+    body.password = bcrypt.hashSync(body.password, 10);
     const user = await Users.create(body);
     ResultRes.success(res, null, user, 201);
   } catch (error) {
